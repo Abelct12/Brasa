@@ -1,7 +1,4 @@
-.DS_Store
-Thumbs.db
-desktop.ini
+﻿node_modules/
+dist/
 .env
 .env.*
-node_modules/
-*.log
