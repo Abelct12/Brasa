@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0e0c">
+  <title>Brasa — Wood-Fired Kitchen &amp; Bar | East Austin</title>
+  <meta name="description" content="Discover Brasa, a sample East Austin restaurant with dry-aged steaks, wood-grilled Gulf seafood and house cocktails. Explore the menu, our story and hours.">
+  <link rel="icon" href="assets/flame.svg">
+  <link rel="preload" as="image" href="assets/ribeye.webp">
+  <link rel="preload" as="font" href="assets/libre-caslon-display-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/cormorant-garamond-500-italic.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.2m3.7 0h.2m3.7 0h.2M8 17.5h.2m3.7 0h.2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.5V12l4 2.5"/></symbol>
+    <symbol id="cutlery" viewBox="0 0 24 24"><path d="m3 6 4.7 4.7a2.45 2.45 0 0 0 3-0.2 2.45 2.45 0 0 0 .2-3L6.2 2.8M4.5 4.4l4 4m2.2 2.1 10.2 10.2M3 21l8.7-8.7m2.1 2.1 7.5-7.5V2.8c-2.2.8-5.9 4.3-8.1 7.6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#menu">Skip to menu</a>
+  <header>
+    <div class="frame masthead">
+      <a class="brand" href="#home" aria-label="Brasa home"><img src="assets/flame.svg" alt="">Brasa</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <button class="button reserve" data-book><svg class="icon"><use href="#calendar"/></svg>Reserve a Table</button>
+      <button id="toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-roledescription="carousel" aria-label="Brasa highlights">
+      <div class="backdrop">
+        <img class="scene current" src="assets/ribeye.webp" alt="Dry-aged ribeye with charred garlic and rosemary" fetchpriority="high">
+        <img class="scene" src="assets/prawns.webp" alt="Fire-grilled Gulf prawns with charred lemon" aria-hidden="true" fetchpriority="low">
+        <img class="scene" src="assets/bourbon.webp" alt="Our smoked Old Fashioned with orange peel" aria-hidden="true" fetchpriority="low">
+      </div>
+      <div class="frame hero">
+        <div class="hero-content">
+          <p class="kicker">Wood-Fired Kitchen &amp; Bar</p>
+          <div id="intro" aria-live="off" aria-atomic="true">
+            <h1><span class="phrase active">The Art of<em>Live Fire.</em></span></h1>
+            <p><span class="phrase active">Dry-aged steaks, Gulf seafood, and seasonal plates cooked over Texas oak in the heart of East Austin.</span></p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#menu" id="explore"><svg class="icon"><use href="#cutlery"/></svg><span>Explore Menu</span></a>
+            <a class="button secondary" href="#story">Our Story</a>
+          </div>
+        </div>
+        <div class="hero-base">
+          <a class="essentials" href="#visit">
+            <span><svg class="icon"><use href="#pin"/></svg>East Austin, TX</span>
+            <span><svg class="icon"><use href="#clock"/></svg>Tue – Sun, from 5 PM</span>
+          </a>
+          <div class="controls">
+            <div class="progress" aria-hidden="true"><strong>01</strong><span><i></i></span>03</div>
+            <button class="round" id="playback" aria-label="Pause slideshow">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+                <path class="play" d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button class="round" id="prev" aria-label="Previous highlight"><svg class="icon"><use href="#next"/></svg></button>
+            <button class="round" id="next-slide" aria-label="Next highlight"><svg class="icon"><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="frame section">
+      <div class="menu-head">
+        <h2>Our <em>Menu</em></h2>
+        <div id="filters" role="group" aria-label="Menu categories"></div>
+      </div>
+      <div id="dishes" aria-live="polite" aria-atomic="true"></div>
+      <button class="button secondary" id="all-menu" aria-expanded="false" aria-controls="dishes">View Full Menu</button>
+    </section>
+
+    <section id="story" class="split">
+      <div class="frame split-content">
+        <img src="assets/chef.webp" alt="Chef Mateo tending the oak fire at the grill" loading="lazy">
+        <div class="copy">
+          <p class="kicker">Our Story</p>
+          <h2>From a backyard<br>in <em>Buenos Aires.</em></h2>
+          <p>On Sundays, Mateo Reyes woke to the sound of his grandfather splitting wood. By noon, the whole family would be at the table, passing bread and waiting for the first cut of beef from the parrilla.</p>
+          <p>In 2016, Mateo and his sister Lucía opened Brasa in an old East Austin machine shop. They brought their grandfather’s grill plans with them. Texas post oak fuels the fire now, and the big table by the kitchen still belongs to whoever shows up first.</p>
+          <div class="signature">Mateo &amp; Lucía Reyes</div>
+          <span class="caption">Founders of Brasa</span>
+        </div>
+      </div>
+    </section>
+    <section id="visit" class="frame split-content section">
+      <div class="copy">
+        <p class="kicker">Visit Us</p>
+        <h2>Join us <em>for dinner.</em></h2>
+        <address><svg class="icon"><use href="#pin"/></svg>1816 Ember Lane<br>East Austin, TX 78702</address>
+        <div class="hours">
+          <svg class="icon"><use href="#clock"/></svg>
+          <dl>
+            <dt>Tuesday – Thursday</dt><dd>5 – 10 PM</dd>
+            <dt>Friday &amp; Saturday</dt><dd>5 – 11 PM</dd>
+            <dt>Sunday</dt><dd>5 – 9 PM</dd>
+            <dt>Monday</dt><dd>Closed</dd>
+          </dl>
+        </div>
+        <button class="button primary" data-book><svg class="icon"><use href="#calendar"/></svg>Reserve a Table</button>
+      </div>
+      <img src="assets/room.webp" alt="A candlelit table in the East Austin dining room" loading="lazy">
+    </section>
+  </main>
+  <footer>
+    <div class="frame"><a class="brand" href="#home"><img src="assets/flame.svg" alt="">Brasa</a><p>Brasa is a fictional restaurant. All reservations are for demonstration only.</p><a href="#home">Back to top</a></div>
+  </footer>
+  <dialog id="booking" aria-labelledby="book-title">
+    <button class="close" aria-label="Close reservations"><svg class="icon"><use href="#cross"/></svg></button>
+    <div class="panel">
+      <p class="kicker">Brasa · East Austin</p>
+      <h2 id="book-title">Reserve a <em>Table</em></h2>
+      <form id="reservation">
+        <div class="fields">
+          <label>Date<input type="date" id="date" required></label>
+          <label>Party size<select id="guests" required></select></label>
+        </div>
+        <label>Dinner time <small>(Austin time)</small><select id="time" required></select></label>
+        <div class="alert" id="alert" role="status"></div>
+        <label>First name<input id="name" type="text" autocomplete="given-name" placeholder="Your first name" required maxlength="50" pattern=".*\S.*"></label>
+        <button class="button primary" type="submit">Confirm Reservation</button>
+      </form>
+      <div id="result" hidden>
+        <p id="summary"></p>
+        <button class="button primary" id="done">Done</button>
+      </div>
+      <p class="note">Demo only. No real table will be booked or personal details saved.</p>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="dish-title">
+    <button class="close" aria-label="Close dish details"><svg class="icon"><use href="#cross"/></svg></button>
+    <img alt="" id="dish-image">
+    <div class="panel">
+      <p class="kicker" id="dish-kind"></p>
+      <h2 id="dish-title"></h2>
+      <p id="dish-text"></p>
+      <p class="pairing"><span>Pairs with</span> <button id="pair"></button></p>
+    </div>
+  </dialog>
+</body>
+</html>
